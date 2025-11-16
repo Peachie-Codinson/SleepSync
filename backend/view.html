@@ -1,0 +1,57 @@
+<html><head>
+  <title>Weekly Schedule Viewer</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th { background: #333; color: #fff; padding: 8px; }
+    td { border: 1px solid #ccc; vertical-align: top; width: 14%; padding: 6px; }
+    .block { margin-bottom: 6px; padding: 4px; border-radius: 6px; font-size: 13px; }
+    .study { background: #d0f0ff; }
+    .class { background: #ffd0d0; }
+    .break { background: #e7e7e7; }
+    .sleep { background: #d8d8ff; }
+  </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+
+<h2>Weekly Schedule Viewer</h2>
+
+<textarea id="json" rows="10" style="width:100%;"></textarea>
+<br><br>
+<button onclick="render()">Render</button>
+
+<div id="calendar"></div>
+
+<script>
+function render(){
+    const data = JSON.parse(document.getElementById('json').value);
+
+    // FIX HERE:
+    const grid = data.grid.weekly_grid;
+
+    let html = "<table><tr>";
+    const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+    for (const d of days) html += `<th>${d}</th>`;
+    html += "</tr><tr>";
+
+    for (const d of days) {
+        html += "<td>";
+        (grid[d] || []).forEach(e => {
+            html += `
+                <div class="block ${e.type}">
+                    <b>${e.start} - ${e.end}</b><br>${e.title}
+                </div>`;
+        });
+        html += "</td>";
+    }
+
+    html += "</tr></table>";
+    document.getElementById('calendar').innerHTML = html;
+}
+
+</script>
+
+
+
+</body></html>

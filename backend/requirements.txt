@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+pydantic
+pandas
+openpyxl
+python-dateutil
+ics
+beautifulsoup4
+lxml
+pytesseract
+Pillow
+ortools
+numpy
+requests
+streamlit
+pandas
+icalendar
